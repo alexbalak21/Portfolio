@@ -1,9 +1,9 @@
 import type { PersonalInfo, SocialLinks, StatItem, NavLink } from "@types";
 
 export const PERSONAL_INFO: PersonalInfo = {
-  name: 'Alex Balakirev',
-  title: 'React Developer & UI/UX Enthusiast',
-  email: 'alex@alex-balak.online',
+  name: 'Alexandre Balakirev',
+  title: 'Full Stack Java, JavaScript, Python Developer',
+  email: 'alex.balak@outlook.com',
   location: 'San Francisco, CA',
   tagline: 'Crafting seamless digital experiences with modern web technology',
   resume: '/CV - Alexandre Balakirev.pdf',
