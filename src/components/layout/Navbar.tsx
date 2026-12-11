@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { PERSONAL_INFO } from '@utils/constants.en';
 import { useScrollSpy, scrollToSection } from '@hooks/useScrollSpy';
 import { SECTION_OFFSETS } from '@utils/offsets';
 import { NAV_LINKS as NAV_LINKS_EN, HIRE_ME as HIRE_ME_EN } from '@data/english/navigation.en';
