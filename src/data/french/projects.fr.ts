@@ -15,7 +15,45 @@ export const projects: Project[] = [
     technologies: ["Spring Boot", "PostgreSQL", "React", "Tailwind"],
     metrics: "Application complète déployée sur Render",
     demoUrl: "https://suppurt-portal.onrender.com",
-    githubUrl: "https://github.com/alexbalak21/Suppurt-Portal"
+    githubUrl: "https://github.com/alexbalak21/Suppurt-Portal",
+    gallery: ["/images/projects/support-portal.jpg"], // add up to 3 screenshots here
+    readme: [
+      {
+        "title": "À propos",
+        "text": "Un portail de support full-stack qui couvre tout le cycle de vie d'un ticket : les utilisateurs signalent un problème, les agents le traitent et les managers suivent la performance de l'équipe."
+      },
+      {
+        "title": "Fonctionnalités clés",
+        "items": [
+          "Soumission de tickets claire et intuitive",
+          "Conversation intégrée entre utilisateurs et agents",
+          "Tableaux de bord manager avec graphiques et statistiques",
+          "Application complète déployée en production sur Render"
+        ]
+      }
+    ],
+    specs: [
+      {
+        "label": "Type",
+        "value": "Application web full-stack"
+      },
+      {
+        "label": "Frontend",
+        "value": "React, Tailwind CSS"
+      },
+      {
+        "label": "Backend",
+        "value": "Spring Boot (Java)"
+      },
+      {
+        "label": "Base de données",
+        "value": "PostgreSQL"
+      },
+      {
+        "label": "Hébergement",
+        "value": "Render"
+      }
+    ]
   },
   {
     id: 2,
@@ -26,7 +64,41 @@ export const projects: Project[] = [
     technologies: ["Python", "Flask", "React", "Material-UI"],
     metrics: "Application simple avec Material-UI",
     demoUrl: "https://notes-app.alwaysdata.net/",
-    githubUrl: "https://github.com/alexbalak21/Notes-App"
+    githubUrl: "https://github.com/alexbalak21/Notes-App",
+    gallery: ["/images/projects/notes-app.jpg"], // add up to 3 screenshots here
+    readme: [
+      {
+        "title": "À propos",
+        "text": "Une application web de notes pour organiser vos idées dans une interface propre et intuitive, avec des catégories et des couleurs de votre choix."
+      },
+      {
+        "title": "Fonctionnalités clés",
+        "items": [
+          "Créer, modifier et supprimer des notes",
+          "Catégories et couleurs personnalisées",
+          "Interface basée sur Material-UI",
+          "Front React connecté à une API Flask"
+        ]
+      }
+    ],
+    specs: [
+      {
+        "label": "Type",
+        "value": "Application web"
+      },
+      {
+        "label": "Frontend",
+        "value": "React, Vite, Material-UI"
+      },
+      {
+        "label": "Backend",
+        "value": "Python, Flask"
+      },
+      {
+        "label": "Hébergement",
+        "value": "alwaysdata"
+      }
+    ]
   },
   {
     id: 3,
@@ -37,7 +109,40 @@ export const projects: Project[] = [
     technologies: ["HTML5", "CSS3", "JavaScript", "Bootstrap"],
     metrics: "Template pour application e-commerce full-stack",
     demoUrl: "https://alexbalak21.github.io/E-commece-Shop/",
-    githubUrl: "https://github.com/alexbalak21/E-commece-Shop"
+    githubUrl: "https://github.com/alexbalak21/E-commece-Shop",
+    gallery: ["/images/projects/shop.jpg"], // add up to 3 screenshots here
+    readme: [
+      {
+        "title": "À propos",
+        "text": "Une boutique e-commerce moderne construite en HTML, CSS et JavaScript pur. Elle sert de template pour une application e-commerce full-stack."
+      },
+      {
+        "title": "Fonctionnalités clés",
+        "items": [
+          "Page de liste de produits",
+          "Mise en page responsive grâce à Bootstrap",
+          "Léger : aucun framework nécessaire"
+        ]
+      }
+    ],
+    specs: [
+      {
+        "label": "Type",
+        "value": "Template front-end"
+      },
+      {
+        "label": "Stack",
+        "value": "HTML5, CSS3, JavaScript"
+      },
+      {
+        "label": "UI",
+        "value": "Bootstrap"
+      },
+      {
+        "label": "Hébergement",
+        "value": "GitHub Pages"
+      }
+    ]
   },
   {
     id: 5,
@@ -48,7 +153,40 @@ export const projects: Project[] = [
     technologies: ["HTML5", "CSS3", "JavaScript", "SQLite"],
     metrics: "Application web pour gérer les tâches quotidiennes",
     demoUrl: "https://alexbalak21.github.io/Todo-List/",
-    githubUrl: "https://github.com/alexbalak21/Todo-List"
+    githubUrl: "https://github.com/alexbalak21/Todo-List",
+    gallery: ["/images/projects/todo.jpg"], // add up to 3 screenshots here
+    readme: [
+      {
+        "title": "À propos",
+        "text": "Une application de liste de tâches simple, propre et efficace, construite en JavaScript vanilla pour gérer ses tâches quotidiennes."
+      },
+      {
+        "title": "Fonctionnalités clés",
+        "items": [
+          "Ajout et gestion rapides des tâches",
+          "Interface minimaliste",
+          "Sans framework : HTML, CSS et JavaScript"
+        ]
+      }
+    ],
+    specs: [
+      {
+        "label": "Type",
+        "value": "Application web"
+      },
+      {
+        "label": "Stack",
+        "value": "HTML5, CSS3, JavaScript"
+      },
+      {
+        "label": "Stockage",
+        "value": "SQLite"
+      },
+      {
+        "label": "Hébergement",
+        "value": "GitHub Pages"
+      }
+    ]
   },
   {
     id: 6,
@@ -59,7 +197,39 @@ export const projects: Project[] = [
     technologies: ["Laravel", "MySQL", "Bootstrap"],
     metrics: "Augmentation de la visibilité et des ventes de 70%",
     demoUrl: "https://www.novocib.com/",
-    githubUrl: "https://github.com/alexbalak21"
+    githubUrl: "https://github.com/alexbalak21",
+    gallery: ["/images/projects/novocib.jpg"], // add up to 3 screenshots here
+    readme: [
+      {
+        "title": "À propos",
+        "text": "Un site web d'entreprise moderne et responsive pour Novocib, une entreprise proposant des solutions innovantes."
+      },
+      {
+        "title": "Résultats",
+        "items": [
+          "Augmentation de la visibilité et des ventes de 70%",
+          "Design responsive pour ordinateur et mobile"
+        ]
+      }
+    ],
+    specs: [
+      {
+        "label": "Type",
+        "value": "Site d'entreprise"
+      },
+      {
+        "label": "Backend",
+        "value": "Laravel (PHP)"
+      },
+      {
+        "label": "Base de données",
+        "value": "MySQL"
+      },
+      {
+        "label": "Frontend",
+        "value": "Bootstrap"
+      }
+    ]
   },
   {
     id: 7,
@@ -70,6 +240,83 @@ export const projects: Project[] = [
     technologies: ["HTML5", "CSS3", "JavaScript", "Bootstrap"],
     metrics: "Utilitaire pour usage quotidien",
     demoUrl: "https://alex.alwaysdata.net/apps/passgen",
-    githubUrl: "https://github.com/alexbalak21/Password-Generator"
+    githubUrl: "https://github.com/alexbalak21/Password-Generator",
+    gallery: ["/images/projects/password-generator.jpg"], // add up to 3 screenshots here
+    readme: [
+      {
+        "title": "À propos",
+        "text": "Un générateur de mots de passe simple construit en JavaScript vanilla, Bootstrap et HTML. Un petit utilitaire pour un usage quotidien."
+      },
+      {
+        "title": "Fonctionnalités clés",
+        "items": [
+          "Génère des mots de passe robustes en un clic",
+          "Interface Bootstrap épurée",
+          "Fonctionne entièrement dans le navigateur"
+        ]
+      }
+    ],
+    specs: [
+      {
+        "label": "Type",
+        "value": "Utilitaire web"
+      },
+      {
+        "label": "Stack",
+        "value": "HTML5, CSS3, JavaScript"
+      },
+      {
+        "label": "UI",
+        "value": "Bootstrap"
+      },
+      {
+        "label": "Hébergement",
+        "value": "alwaysdata"
+      }
+    ]
+  },
+  {
+    id: 8,
+    title: "Bibliothèque de Composants Tailwind CSS",
+    description: "Une application React moderne construite avec Tailwind CSS v4, avec un système de thèmes dynamique (22 couleurs, mode sombre/clair) et une bibliothèque complète de composants UI.",
+    image: "/images/projects/tailwind-components.jpg",
+    category: "UI Components",
+    technologies: ["React", "Tailwind CSS", "TypeScript", "Vite"],
+    metrics: "Bibliothèque de composants Tailwind CSS",
+    demoUrl: "https://alexbalak21.github.io/Tailwind-Component-Library/",
+    githubUrl: "https://github.com/alexbalak21/Tailwind-Component-Library",
+    gallery: ["/images/projects/tailwind-components.jpg"], // add up to 3 screenshots here
+    readme: [
+      {
+        "title": "À propos",
+        "text": "Une application React moderne construite avec Tailwind CSS v4, avec un système de thèmes dynamique et une bibliothèque complète de composants UI."
+      },
+      {
+        "title": "Fonctionnalités clés",
+        "items": [
+          "22 thèmes de couleurs au choix",
+          "Mode sombre et mode clair",
+          "Composants UI réutilisables et prêts à l'emploi"
+        ]
+      }
+    ],
+    specs: [
+      {
+        "label": "Type",
+        "value": "Bibliothèque de composants UI"
+      },
+      {
+        "label": "Frontend",
+        "value": "React, TypeScript, Vite"
+      },
+      {
+        "label": "Style",
+        "value": "Tailwind CSS v4"
+      },
+      {
+        "label": "Hébergement",
+        "value": "GitHub Pages"
+      }
+    ],
   },
 ];

@@ -1,11 +1,15 @@
-import { ExternalLink, Github, TrendingUp } from "lucide-react";
+import { ExternalLink, Github, Maximize2, TrendingUp } from "lucide-react";
+import { useLanguage } from "@context/LanguageContext";
 import type { Project } from "@types";
 
 interface ProjectCardProps {
   project: Project;
+  onOpen: (project: Project) => void;
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
+  const { lang } = useLanguage();
+  const viewLabel = lang === "fr" ? "Voir le projet" : "View project";
   const {
     title,
     description,
@@ -17,7 +21,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   } = project;
 
   return (
-    <div className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-300 group">
+    <div className="relative bg-white/5 border border-white/10 rounded-2xl overflow-hidden hover:border-primary/30 transition-all duration-300 group">
 
       {/* Image */}
       <div className="relative w-full h-48 overflow-hidden">
@@ -29,8 +33,16 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
         <div className="absolute inset-0 bg-linear-to-t from-black via-black/60 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300" />
 
-        {/* Action buttons */}
-        <div className="absolute bottom-4 right-4 flex items-center gap-3">
+        {/* Hover hint */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+          <span className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-black/60 backdrop-blur-md border border-white/20 rounded-full">
+            <Maximize2 className="w-4 h-4" />
+            {viewLabel}
+          </span>
+        </div>
+
+        {/* Action buttons (above the clickable overlay) */}
+        <div className="absolute bottom-4 right-4 z-10 flex items-center gap-3">
           {demoUrl && (
             <a
               href={demoUrl}
@@ -68,7 +80,15 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <div className="p-6 space-y-4">
         <div>
           <h3 className="text-xl font-semibold md:text-start text-center text-white mb-2 group-hover:text-primary/90 transition-colors duration-300 ">
-            {title}
+            {/* Stretched button: the ::after covers the whole card, so image and body are clickable */}
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              aria-haspopup="dialog"
+              className="cursor-pointer text-inherit font-inherit text-left after:absolute after:inset-0 after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary focus-visible:after:rounded-2xl"
+            >
+              {title}
+            </button>
           </h3>
           <p className="text-white/60 text-sm leading-relaxed line-clamp-2">
             {description}

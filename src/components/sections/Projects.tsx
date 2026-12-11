@@ -11,6 +11,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import ProjectCard from "../ui/ProjectCard";
+import ProjectModal from "../ui/ProjectModal";
 import FadeIn from "../animations/FadeIn";
 import { useLanguage } from "@context/LanguageContext";
 import { pill_title as pillTitleEn, TITLE as titleEn, description as descriptionEn } from "@data/english/projects.en";
@@ -32,7 +33,11 @@ const Projects = () => {
     : { projects, categories, pillTitle: pillTitleEn, title: titleEn, description: descriptionEn };
   const [activeCategory, setActiveCategory] = useState("All");
   const [currentIndex, setCurrentIndex] = useState(0);
+  // Store the id (not the object) so the modal follows language changes
+  const [selectedId, setSelectedId] = useState<number | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const selectedProject = content.projects.find((p) => p.id === selectedId) ?? null;
 
   const filteredProjects =
     activeCategory === "All"
@@ -153,7 +158,7 @@ const Projects = () => {
                   const end = start + projectsPerPage;
                   return filteredProjects.slice(start, end).map((project) => (
                     <div key={project.id} className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.33%-16px)] shrink-0 snap-start" >
-                      <ProjectCard project={project} />
+                      <ProjectCard project={project} onOpen={(p) => setSelectedId(p.id)} />
                     </div>
                   ));
                 })()}
@@ -219,6 +224,13 @@ const Projects = () => {
         </FadeIn>
 
       </div>
+
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedId(null)}
+        />
+      )}
     </section>
   );
 };

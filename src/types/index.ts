@@ -46,6 +46,23 @@ export interface Project {
   metrics?: string;
   demoUrl?: string;
   githubUrl?: string;
+  /** Up to 3 screenshots shown in the project modal (falls back to `image`). */
+  gallery?: string[];
+  /** README-style explanation shown in the project modal. */
+  readme?: ReadmeSection[];
+  /** Technical specifications shown in the project modal. */
+  specs?: ProjectSpec[];
+}
+
+export interface ReadmeSection {
+  title: string;
+  text?: string;
+  items?: string[];
+}
+
+export interface ProjectSpec {
+  label: string;
+  value: string;
 }
 
 export interface Service {
