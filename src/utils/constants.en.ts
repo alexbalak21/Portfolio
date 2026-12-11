@@ -17,7 +17,7 @@ export const PERSONAL_INFO: PersonalInfo = {
 export const SOCIAL_LINKS: SocialLinks = {
   github: 'https://github.com/alexbalak21',
   linkedin: 'https://www.linkedin.com/in/alexandre-balakirev/',
-  instagram: 'https://instagram.com',
+  instagram: 'https://www.instagram.com/alexbalak6/',
   dribbble: 'https://dribbble.com'
 };
 
