@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { LanguageProvider } from "@context/LanguageContext";
 import Navbar from "@components/layout/Navbar";
 import Footer from "@components/layout/Footer";
+import SkipLink from "@components/layout/SkipLink";
 import React, { Suspense } from "react";
 const Hero = React.lazy(() => import("@components/sections/Hero"));
 const About = React.lazy(() => import("@components/sections/About"));
@@ -12,7 +13,7 @@ const Testimonials = React.lazy(() => import("@components/sections/Testimonials"
 const Contact = React.lazy(() => import("@components/sections/Contact"));
 
 export default function App() {
-  const scrollTimeout = useRef<number | null>(null);
+  const scrollTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,9 +33,17 @@ export default function App() {
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-black">
+        <SkipLink />
         <Navbar />
-        <main>
-          <Suspense fallback={<div className="text-white text-center py-8">Loading...</div>}>
+        <main id="main-content" tabIndex={-1} className="outline-none">
+          <Suspense
+            fallback={
+              <div className="min-h-screen flex items-center justify-center" role="status" aria-live="polite">
+                <div className="w-8 h-8 rounded-full border-2 border-primary/30 border-t-primary animate-spin" />
+                <span className="sr-only">Loading…</span>
+              </div>
+            }
+          >
             <Hero />
             <About />
             <Skills />

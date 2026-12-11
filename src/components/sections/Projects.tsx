@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { projects, categories } from "@data/english/projects.en";
 import { projects as projectsFr, categories as categoriesFr, pill_title as pillTitleFr, TITLE as titleFr, description as descriptionFr } from "@data/french/projects.fr";
 import {
@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import ProjectCard from "../ui/ProjectCard";
 import ProjectModal from "../ui/ProjectModal";
+import { categoryLabel } from "@utils/categories";
 import FadeIn from "../animations/FadeIn";
 import { useLanguage } from "@context/LanguageContext";
 import { pill_title as pillTitleEn, TITLE as titleEn, description as descriptionEn } from "@data/english/projects.en";
@@ -26,16 +27,23 @@ const iconMap = {
   Automation: Zap,
 };
 
+const GAP = 24; // px, matches `gap-6`
+
 const Projects = () => {
   const { lang } = useLanguage();
   const content = lang === 'fr'
     ? { projects: projectsFr, categories: categoriesFr, pillTitle: pillTitleFr, title: titleFr, description: descriptionFr }
     : { projects, categories, pillTitle: pillTitleEn, title: titleEn, description: descriptionEn };
+  const t = lang === 'fr'
+    ? { prev: "Projets précédents", next: "Projets suivants", page: "Aller à la page" }
+    : { prev: "Previous projects", next: "Next projects", page: "Go to page" };
+
   const [activeCategory, setActiveCategory] = useState("All");
-  const [currentIndex, setCurrentIndex] = useState(0);
   // Store the id (not the object) so the modal follows language changes
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0);
+  const [pageCount, setPageCount] = useState(1);
 
   const selectedProject = content.projects.find((p) => p.id === selectedId) ?? null;
 
@@ -44,48 +52,30 @@ const Projects = () => {
       ? content.projects
       : content.projects.filter((p) => p.category === activeCategory);
 
-  const handleCategoryChange = (category: string) => {
-    setActiveCategory(category);
-    setCurrentIndex(0);
+  // Recompute page info from the real scroll position, so it stays correct on resize / rotation
+  const updatePager = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = el.clientWidth + GAP;
+    setPageCount(Math.max(1, Math.ceil((el.scrollWidth + GAP - 4) / step)));
+    setPage(Math.round(el.scrollLeft / step));
+  }, []);
 
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollTo({ left: 0, behavior: "smooth" });
-    }
-  };
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollTo({ left: 0 });
+    updatePager();
+    const ro = new ResizeObserver(updatePager);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [activeCategory, lang, updatePager]);
 
-  const scrollToIndex = (index: number) => {
-    setCurrentIndex(index);
-
-    if (scrollContainerRef.current) {
-      const cardWidth =
-        (scrollContainerRef.current.firstChild instanceof HTMLElement
-          ? scrollContainerRef.current.firstChild.offsetWidth
-          : 0);
-
-      scrollContainerRef.current.scrollTo({
-        left: index * (cardWidth + 24),
-        behavior: "smooth",
-      });
-    }
-  };
-
-  // Responsive: 3 projects per page on lg, 2 on md, 1 on sm
-  let projectsPerPage = 3;
-  if (typeof window !== 'undefined') {
-    if (window.innerWidth < 1024 && window.innerWidth >= 768) {
-      projectsPerPage = 2;
-    } else if (window.innerWidth < 768) {
-      projectsPerPage = 1;
-    }
-  }
-
-  const prevSlide = () => {
-    if (currentIndex > 0) scrollToIndex(Math.max(currentIndex - projectsPerPage, 0));
-  };
-
-  const nextSlide = () => {
-    if (currentIndex < filteredProjects.length - projectsPerPage)
-      scrollToIndex(Math.min(currentIndex + projectsPerPage, filteredProjects.length - 1));
+  const goToPage = (index: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const clamped = Math.min(Math.max(index, 0), pageCount - 1);
+    el.scrollTo({ left: clamped * (el.clientWidth + GAP), behavior: "smooth" });
   };
 
   return (
@@ -104,7 +94,7 @@ const Projects = () => {
               {content.title}
             </h2>
 
-            <p className="text-lg text-white/60 max-w-2xl mx-auto">
+            <p className="text-lg text-white/70 max-w-2xl mx-auto">
               {content.description}
             </p>
           </div>
@@ -112,7 +102,7 @@ const Projects = () => {
 
         {/* Categories */}
         <FadeIn delay={200}>
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
+          <div className="flex flex-wrap justify-center gap-4 mb-12" role="group" aria-label="Filter projects">
             {content.categories.map((cat) => {
               const Icon = iconMap[cat as keyof typeof iconMap] || FaWindowMaximize;
               const active = activeCategory === cat;
@@ -120,14 +110,15 @@ const Projects = () => {
               return (
                 <button
                   key={cat}
-                  onClick={() => handleCategoryChange(cat)}
+                  onClick={() => setActiveCategory(cat)}
+                  aria-pressed={active}
                   className={`flex items-center gap-2 px-5 py-2 rounded-full border transition-all duration-300 ${active
                     ? "bg-primary/20 border-primary text-primary"
                     : "bg-white/5 border-white/10 text-white/70 hover:bg-white/10"
                     }`}
                 >
                   <Icon className="w-4 h-4" />
-                  {cat}
+                  {categoryLabel(cat, lang)}
                 </button>
               );
             })}
@@ -138,86 +129,59 @@ const Projects = () => {
         <FadeIn delay={200}>
           <div className="relative">
 
-            {/* Scroll Container */}
+            {/* Scroll container: ALL projects are rendered, the arrows scroll by one page */}
             <div
-              ref={scrollContainerRef}
+              ref={trackRef}
+              onScroll={updatePager}
               className="overflow-x-auto scroll-smooth snap-x snap-mandatory hide-scrollbar"
             >
               <div className="flex gap-6 pb-4">
-                {(() => {
-                  // Responsive: 3 projects per page on lg, 2 on md, 1 on sm
-                  let projectsPerPage = 3;
-                  if (typeof window !== 'undefined') {
-                    if (window.innerWidth < 1024 && window.innerWidth >= 768) {
-                      projectsPerPage = 2;
-                    } else if (window.innerWidth < 768) {
-                      projectsPerPage = 1;
-                    }
-                  }
-                  const start = Math.floor(currentIndex / projectsPerPage) * projectsPerPage;
-                  const end = start + projectsPerPage;
-                  return filteredProjects.slice(start, end).map((project) => (
-                    <div key={project.id} className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.33%-16px)] shrink-0 snap-start" >
-                      <ProjectCard project={project} onOpen={(p) => setSelectedId(p.id)} />
-                    </div>
-                  ));
-                })()}
+                {filteredProjects.map((project) => (
+                  <div
+                    key={project.id}
+                    className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0 snap-start"
+                  >
+                    <ProjectCard project={project} onOpen={(p) => setSelectedId(p.id)} />
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Navigation Arrows */}
-            {filteredProjects.length > 3 && (
+            {pageCount > 1 && (
               <>
-                {/* Previous */}
                 <button
-                  onClick={prevSlide}
-                  disabled={currentIndex === 0}
-                  aria-label="Previous projects"
-                  className="
-                    absolute -left-8 lg:-left-15 md:-left-8 top-1/2 -translate-y-1/2 z-20
-                    p-3 bg-white/10 hover:bg-white/20
-                    rounded-full backdrop-blur border border-white/20
-                    disabled:opacity-30 disabled:cursor-not-allowed
-                  "
+                  onClick={() => goToPage(page - 1)}
+                  disabled={page === 0}
+                  aria-label={t.prev}
+                  className="absolute -left-8 lg:-left-15 md:-left-8 top-1/2 -translate-y-1/2 z-20 p-3 bg-white/10 hover:bg-white/20 rounded-full backdrop-blur border border-white/20 disabled:opacity-30 disabled:cursor-not-allowed"
                 >
                   <ChevronLeft className="w-6 h-6 text-white" />
                 </button>
 
-                {/* Next */}
                 <button
-                  onClick={nextSlide}
-                  disabled={currentIndex >= filteredProjects.length - 1}
-                  aria-label="Next projects"
-                  className="
-                    absolute -right-8 lg:-right-15 md:-right-8 top-1/2 -translate-y-1/2 z-20
-                    p-3 bg-white/10 hover:bg-white/20
-                    rounded-full backdrop-blur border border-white/20
-                    disabled:opacity-30 disabled:cursor-not-allowed
-                  "
+                  onClick={() => goToPage(page + 1)}
+                  disabled={page >= pageCount - 1}
+                  aria-label={t.next}
+                  className="absolute -right-8 lg:-right-15 md:-right-8 top-1/2 -translate-y-1/2 z-20 p-3 bg-white/10 hover:bg-white/20 rounded-full backdrop-blur border border-white/20 disabled:opacity-30 disabled:cursor-not-allowed"
                 >
                   <ChevronRight className="w-6 h-6 text-white" />
                 </button>
-              </>
-            )}
 
-            {/* Navigation Dots */}
-            {filteredProjects.length > 3 && (
-              <div className="flex justify-center gap-2 mt-6">
-                {Array.from({ length: Math.ceil(filteredProjects.length / projectsPerPage) }).map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => scrollToIndex(index * projectsPerPage)}
-                    aria-label={`Go to page ${index + 1}`}
-                    className={`
-                      rounded-full transition-all duration-300
-                      ${currentIndex >= index * projectsPerPage && currentIndex < (index + 1) * projectsPerPage
+                <div className="flex justify-center gap-2 mt-6">
+                  {Array.from({ length: pageCount }).map((_, index) => (
+                    <button
+                      key={index}
+                      onClick={() => goToPage(index)}
+                      aria-label={`${t.page} ${index + 1}`}
+                      aria-current={index === page}
+                      className={`rounded-full transition-all duration-300 ${index === page
                         ? "bg-primary w-6 h-2"
                         : "bg-white/30 w-2 h-2 hover:bg-white/50"
-                      }
-                    `}
-                  />
-                ))}
-              </div>
+                        }`}
+                    />
+                  ))}
+                </div>
+              </>
             )}
 
           </div>

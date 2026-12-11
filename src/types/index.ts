@@ -46,6 +46,8 @@ export interface Project {
   metrics?: string;
   demoUrl?: string;
   githubUrl?: string;
+  /** Optional heads-up shown in the modal (e.g. cold-start warning). */
+  note?: string;
   /** Up to 3 screenshots shown in the project modal (falls back to `image`). */
   gallery?: string[];
   /** README-style explanation shown in the project modal. */

@@ -12,7 +12,7 @@ import { INFO as INFO_FR } from '@data/french/info.fr';
 import { useLanguage } from '@context/LanguageContext';
 
 const Contact = () => {
-  const send_url = "https://www.novocib.com/contact-alex"
+  const send_url = import.meta.env.VITE_CONTACT_ENDPOINT ?? 'https://www.novocib.com/contact-alex'
   const { lang } = useLanguage();
   const texts = lang === 'fr'
     ? {
@@ -34,6 +34,7 @@ const Contact = () => {
           email: 'Email',
           copy: 'Copier l\'email',
           copied: 'Copié !',
+          failed: "Échec de l'envoi du message. Veuillez réessayer plus tard.",
         },
       }
     : {
@@ -55,6 +56,7 @@ const Contact = () => {
           email: 'Email',
           copy: 'Copy email',
           copied: 'Copied!',
+          failed: 'Failed to send message. Please try again later.',
         },
       };
 
@@ -64,7 +66,7 @@ const Contact = () => {
     message: "",
   });
 
-  const [status, setStatus] = useState({ type: "", message: "" });
+  const [status, setStatus] = useState<{ type: "success" | "error" | ""; message: string }>({ type: "", message: "" });
   const [emailCopied, setEmailCopied] = useState(false);
 
   const copyEmail = () => {
@@ -113,10 +115,10 @@ const Contact = () => {
         message: texts.errors.success
       });
       setFormData({ name: '', email: '', message: '' });
-    } catch (error) {
+    } catch {
       setStatus({
         type: 'error',
-        message: 'Failed to send message. Please try again later.'
+        message: texts.errors.failed
       });
     }
 

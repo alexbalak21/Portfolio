@@ -1,5 +1,6 @@
 import { ExternalLink, Github, Maximize2, TrendingUp } from "lucide-react";
 import { useLanguage } from "@context/LanguageContext";
+import { categoryLabel } from "@utils/categories";
 import type { Project } from "@types";
 
 interface ProjectCardProps {
@@ -28,6 +29,8 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
         <img
           src={image}
           alt={title}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
 
@@ -71,7 +74,7 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
         {/* Category Badge */}
         <div className="absolute top-3 left-3">
           <span className="px-3 py-1 text-xs font-medium text-white bg-black/40 backdrop-blur-sm border border-white/20 rounded-full">
-            {project.category}
+            {categoryLabel(project.category, lang)}
           </span>
         </div>
       </div>
@@ -90,7 +93,7 @@ export default function ProjectCard({ project, onOpen }: ProjectCardProps) {
               {title}
             </button>
           </h3>
-          <p className="text-white/60 text-sm leading-relaxed line-clamp-2">
+          <p className="text-white/70 text-sm leading-relaxed line-clamp-2">
             {description}
           </p>
         </div>

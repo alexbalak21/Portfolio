@@ -84,7 +84,7 @@ const Hero = () => {
                 {/* Image Container */}
                 <div className="relative rounded-2xl overflow-hidden m-px h-[calc(100%-2px)]">
                   <img
-                    src="/images/portrait.jpg" alt="Developer at work" className="w-full h-full object-cover" />
+                    src="/images/portrait.jpg" alt="Portrait of Alexandre Balakirev, full-stack developer" width={500} height={625} fetchPriority="high" className="w-full h-full object-cover" />
                 </div>
 
                 {/* Technology Logos */}

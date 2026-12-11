@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ExternalLink, Github, TrendingUp, X } from "lucide-react";
+import { ExternalLink, Github, Info, TrendingUp, X } from "lucide-react";
 import type { Project } from "@types";
 import { useLanguage } from "@context/LanguageContext";
+import { categoryLabel } from "@utils/categories";
 
 interface ProjectModalProps {
   project: Project;
@@ -52,6 +53,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
     specs = [],
     technologies = [],
     metrics,
+    note,
     demoUrl,
     githubUrl,
   } = project;
@@ -97,7 +99,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {/* Header: title centred at the top */}
         <div className="sticky top-0 z-10 bg-[#0a0a0a]/90 backdrop-blur-md border-b border-white/10 px-6 py-5 text-center">
           <span className="inline-block mb-2 px-3 py-1 text-xs font-medium text-primary bg-primary/10 border border-primary/20 rounded-full">
-            {category}
+            {categoryLabel(category, lang)}
           </span>
           <h3
             id="project-modal-title"
@@ -147,6 +149,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
           </div>
 
+          {note && (
+            <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-white/80">
+              <Info className="w-4 h-4 mt-0.5 text-primary shrink-0" />
+              <p>{note}</p>
+            </div>
+          )}
+
           {/* README + Specs */}
           <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
             {/* README */}
@@ -161,14 +170,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                       {section.title}
                     </h5>
                     {section.text && (
-                      <p className="text-white/60 leading-relaxed">{section.text}</p>
+                      <p className="text-white/70 leading-relaxed">{section.text}</p>
                     )}
                     {section.items && (
                       <ul className="space-y-2">
                         {section.items.map((item) => (
                           <li
                             key={item}
-                            className="flex gap-3 text-white/60 leading-relaxed"
+                            className="flex gap-3 text-white/70 leading-relaxed"
                           >
                             <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                             {item}

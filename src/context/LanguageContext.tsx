@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 export type Language = 'en' | 'fr';
 
@@ -8,17 +8,35 @@ interface LanguageContextType {
 }
 
 const LanguageContext = createContext<LanguageContextType>({
-  lang: 'fr',
+  lang: 'en',
   setLang: () => {},
 });
 
+// Saved choice first, then the browser language, otherwise English
+const detectLanguage = (): Language => {
+  try {
+    const saved = localStorage.getItem('portfolio-lang');
+    if (saved === 'fr' || saved === 'en') return saved;
+  } catch {
+    /* ignore */
+  }
+  return navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : 'en';
+};
+
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [lang, setLang] = useState<Language>(() => {
-    return (localStorage.getItem('portfolio-lang') as Language) || 'fr';
-  });
+  const [lang, setLang] = useState<Language>(detectLanguage);
+
+  // Keep <html lang="..."> in sync (accessibility + SEO)
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   const handleSetLang = (newLang: Language) => {
-    localStorage.setItem('portfolio-lang', newLang);
+    try {
+      localStorage.setItem('portfolio-lang', newLang);
+    } catch {
+      /* storage unavailable (private mode): ignore */
+    }
     setLang(newLang);
   };
 

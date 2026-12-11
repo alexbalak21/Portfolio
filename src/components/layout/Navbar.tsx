@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { PERSONAL_INFO } from '@utils/constants.en';
 import { useScrollSpy, scrollToSection } from '@hooks/useScrollSpy';
 import { SECTION_OFFSETS } from '@utils/offsets';
 import { NAV_LINKS as NAV_LINKS_EN, HIRE_ME as HIRE_ME_EN } from '@data/english/navigation.en';
@@ -22,7 +23,7 @@ const Navbar: React.FC = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -50,7 +51,7 @@ const Navbar: React.FC = () => {
               className="text-2xl font-bold bg-linear-to-r from-primary via-primary/50 to-primary/30 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
               aria-label="home"
             >
-              Alex B.
+              {PERSONAL_INFO.name.split(' ')[0]}
             </button>
           </div>
 
