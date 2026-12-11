@@ -175,12 +175,14 @@ html.scrolling {
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Respect the visitor's "reduce motion" system setting */
+/* Reduced motion: only tone down the larger movements.
+   Slow ambient effects (e.g. the rotating portrait border) are kept on purpose. */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+    html {
+        scroll-behavior: auto;
+    }
+
+    .animate-bounce {
+        animation: none;
     }
 }
