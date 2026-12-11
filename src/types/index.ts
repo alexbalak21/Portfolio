@@ -2,7 +2,7 @@ export type SkillLevel = "Expert" | "Advanced" | "Intermediate";
 
 export interface PersonalInfo {
   name: string;
-  shortName?: string;
+  shortName: string;
   title: string;
   email: string;
   location: string;

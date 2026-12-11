@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Quote, Star } from 'lucide-react';
 import { testimonials } from '../../data/english/testimonials.en';
 import { testimonials as testimonialsFr } from '../../data/french/testimonials.fr';
 import FadeIn from "@components/animations/FadeIn";
-import { useLanguage } from '@context/LanguageContext';
+import { useLanguage } from '@context/languageContextValue';
 
 const Testimonials = () => {
   const { lang } = useLanguage();

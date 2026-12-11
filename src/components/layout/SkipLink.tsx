@@ -1,4 +1,4 @@
-import { useLanguage } from "@context/LanguageContext";
+import { useLanguage } from "@context/languageContextValue";
 
 // First focusable element of the page: lets keyboard users jump past the navbar
 export default function SkipLink() {

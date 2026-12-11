@@ -2,7 +2,7 @@ import FadeIn from "@components/animations/FadeIn";
 import { history, SHORT_TITLE, TITLE, DESCRIPTION} from "@data/english/experience.en";
 import { Briefcase } from "lucide-react";
 import { history as historyFr, SHORT_TITLE as SHORT_TITLE_FR, TITLE as TITLE_FR, DESCRIPTION as DESCRIPTION_FR } from "@data/french/experience.fr";
-import { useLanguage } from "@context/LanguageContext";
+import { useLanguage } from "@context/languageContextValue";
 
 const Experience = () => {
   const { lang } = useLanguage();

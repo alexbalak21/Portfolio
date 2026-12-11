@@ -1,5 +1,5 @@
 import { ExternalLink, Github, Maximize2, TrendingUp } from "lucide-react";
-import { useLanguage } from "@context/LanguageContext";
+import { useLanguage } from "@context/languageContextValue";
 import { categoryLabel } from "@utils/categories";
 import type { Project } from "@types";
 

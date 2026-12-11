@@ -2,6 +2,7 @@ import type { PersonalInfo, NavLink } from "@types";
 
 export const PERSONAL_INFO: PersonalInfo = {
   name: 'Alexandre Balakirev',
+  shortName: 'Alex B.',
   title: 'Full Stack Java, JavaScript, Python Developer',
   email: 'alex.balak@outlook.com',
   location: 'San Francisco, CA',

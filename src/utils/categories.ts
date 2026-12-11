@@ -1,4 +1,4 @@
-import type { Language } from "@context/LanguageContext";
+import type { Language } from "@context/languageContextValue";
 
 // Category keys are used for filtering (they never change with the language);
 // only the label shown to the visitor is translated.

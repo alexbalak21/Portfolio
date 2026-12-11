@@ -7,7 +7,7 @@ import { FOOTER } from "@data/english/footer.en"
 import { NAV_LINKS as NAV_LINKS_FR } from "@data/french/navigation.fr"
 import { INFO as INFO_FR } from "@data/french/info.fr"
 import { FOOTER as FOOTER_FR } from "@data/french/footer.fr"
-import { useLanguage } from "@context/LanguageContext"
+import { useLanguage } from "@context/languageContextValue"
 
 import { Dribbble, Github, Heart, Linkedin, Mail, MapPin, Twitter } from "lucide-react"
 

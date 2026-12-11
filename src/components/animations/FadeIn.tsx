@@ -25,13 +25,14 @@ const FadeIn = ({ children, delay = 0, duration = 500, threshold = 0.1 }: FadeIn
       }
     );
 
-    if (elementRef.current) {
-      observer.observe(elementRef.current);
+    const element = elementRef.current;
+    if (element) {
+      observer.observe(element);
     }
 
     return () => {
-      if (elementRef.current) {
-        observer.unobserve(elementRef.current);
+      if (element) {
+        observer.unobserve(element);
       }
     };
   }, [threshold, isVisible]);

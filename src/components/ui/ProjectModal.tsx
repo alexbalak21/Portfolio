@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ExternalLink, Github, Info, TrendingUp, X } from "lucide-react";
 import type { Project } from "@types";
-import { useLanguage } from "@context/LanguageContext";
+import { useLanguage } from "@context/languageContextValue";
 import { categoryLabel } from "@utils/categories";
 
 interface ProjectModalProps {

@@ -14,7 +14,7 @@ import FadeIn from "@components/animations/FadeIn";
 import { AppWindow, Code2, Download, Zap } from "lucide-react";
 import { ABOUT_DATA as ABOUT_DATA_EN } from "@data/english/about.en";
 import { ABOUT_DATA as ABOUT_DATA_FR } from "@data/french/about.fr";
-import { useLanguage } from "@context/LanguageContext";
+import { useLanguage } from "@context/languageContextValue";
 
 const About = () => {
   const { lang } = useLanguage();

@@ -14,7 +14,7 @@ import ProjectCard from "../ui/ProjectCard";
 import ProjectModal from "../ui/ProjectModal";
 import { categoryLabel } from "@utils/categories";
 import FadeIn from "../animations/FadeIn";
-import { useLanguage } from "@context/LanguageContext";
+import { useLanguage } from "@context/languageContextValue";
 import { pill_title as pillTitleEn, TITLE as titleEn, description as descriptionEn } from "@data/english/projects.en";
 import { FaWindowMaximize } from "react-icons/fa6";
 

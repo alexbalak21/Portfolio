@@ -1,16 +1,5 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-
-export type Language = 'en' | 'fr';
-
-interface LanguageContextType {
-  lang: Language;
-  setLang: (lang: Language) => void;
-}
-
-const LanguageContext = createContext<LanguageContextType>({
-  lang: 'en',
-  setLang: () => {},
-});
+import { useEffect, useState, type ReactNode } from 'react';
+import { LanguageContext, type Language } from './languageContextValue';
 
 // Saved choice first, then the browser language, otherwise English
 const detectLanguage = (): Language => {
@@ -46,5 +35,3 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     </LanguageContext.Provider>
   );
 };
-
-export const useLanguage = () => useContext(LanguageContext);

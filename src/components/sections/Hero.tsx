@@ -7,7 +7,7 @@ import { FaDatabase } from "react-icons/fa";
 import { SiReact, SiSpring, SiPython, SiTypescript, SiGithub } from "react-icons/si";
 import { STATS as STATS_EN, HERO_INFO as HERO_INFO_EN, GET_IN_TOUCH as GET_IN_TOUCH_EN } from "@data/english/hero.en";
 import { STATS as STATS_FR, HERO_INFO as HERO_INFO_FR, GET_IN_TOUCH as GET_IN_TOUCH_FR } from "@data/french/hero.fr";
-import { useLanguage } from "@context/LanguageContext";
+import { useLanguage } from "@context/languageContextValue";
 
 const Hero = () => {
   const { lang } = useLanguage();

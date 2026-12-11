@@ -5,8 +5,8 @@ import { useScrollSpy, scrollToSection } from '@hooks/useScrollSpy';
 import { SECTION_OFFSETS } from '@utils/offsets';
 import { NAV_LINKS as NAV_LINKS_EN, HIRE_ME as HIRE_ME_EN } from '@data/english/navigation.en';
 import { NAV_LINKS as NAV_LINKS_FR, HIRE_ME as HIRE_ME_FR } from '@data/french/navigation.fr';
-import { useLanguage } from '@context/LanguageContext';
-import type { Language } from '@context/LanguageContext';
+import { useLanguage } from '@context/languageContextValue';
+import type { Language } from '@context/languageContextValue';
 import { FaCode } from 'react-icons/fa6';
 
 const Navbar: React.FC = () => {

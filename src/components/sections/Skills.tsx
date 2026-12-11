@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import FadeIn from "../animations/FadeIn";
 import { GrUserExpert } from "react-icons/gr";
-import { useLanguage } from "@context/LanguageContext";
+import { useLanguage } from "@context/languageContextValue";
 
 const Skills = () => {
   const { lang } = useLanguage();

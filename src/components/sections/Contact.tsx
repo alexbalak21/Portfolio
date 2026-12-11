@@ -9,7 +9,7 @@ import { FaCopy, FaRegCopy } from 'react-icons/fa';
 import { SHORT_TITLE as SHORT_TITLE_FR, TITLE as TITLE_FR, DESCRIPTION as DESCRIPTION_FR, SUBTITLE as SUBTITLE_FR, SUB_DESCRIPTION as SUB_DESCRIPTION_FR, contactInfo as contactInfoFr, SEND_MESSAGE as SEND_MESSAGE_FR, LOCATION as LOCATION_FR, CONNECT_WITH_ME as CONNECT_WITH_ME_FR } from '@data/french/contact.fr';
 import { HERO_INFO as HERO_INFO_FR } from '@data/french/hero.fr';
 import { INFO as INFO_FR } from '@data/french/info.fr';
-import { useLanguage } from '@context/LanguageContext';
+import { useLanguage } from '@context/languageContextValue';
 
 const Contact = () => {
   const send_url = import.meta.env.VITE_CONTACT_ENDPOINT ?? 'https://www.novocib.com/contact-alex'
