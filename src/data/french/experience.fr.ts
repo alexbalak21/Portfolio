@@ -1,3 +1,4 @@
+import julbo from "/images/history/julbo.png";
 import novocib from "/images/history/novocib.png";
 import kardol from "/images/history/kardol.png";
 import taqt from "/images/history/taqt.png";
@@ -10,6 +11,14 @@ export const TITLE = "Expérience Professionnelle";
 export const DESCRIPTION = "Construction de solutions évolutives dans différents secteurs et technologies";
 
 export const history = [
+  {
+    role: "Développeur Sage X3",
+    organisation: "Julbo",
+    startDate: "Nov, 2026",
+    endDate: "Now",
+    experiences: ["Développement de modules et rapports personnalisés", "Fourniture du support utilisateur et de la formation", "Développement d'applications et d'intégrations personnalisées"],
+    imageSrc: julbo,
+  },
   {
     role: "Développeur Full Stack",
     organisation: "Novocib",
