@@ -64,7 +64,7 @@ export const projects: Project[] = [
     category: "Web Apps",
     technologies: ["Python", "Flask", "React", "Material-UI"],
     metrics: "Application simple avec Material-UI",
-    demoUrl: "https://notes-app.alwaysdata.net/",
+    demoUrl: "https://alex.alwaysdata.net/notes-app",
     githubUrl: "https://github.com/alexbalak21/Notes-App",
     gallery: ["/images/projects/notes-app.webp"], // add up to 3 screenshots here
     readme: [
@@ -318,5 +318,58 @@ export const projects: Project[] = [
         "value": "GitHub Pages"
       }
     ],
+  },
+  {
+    id: 9,
+    title: "DocEditor — Gestion de documents",
+    description: "Un éditeur de documents full-stack pour créer et gérer des factures, devis, proformas, avoirs et bons de livraison. Il inclut des catalogues de clients et d'articles, un aperçu A4 en direct et l'import/export JSON.",
+    image: "/images/projects/DocEdit/01-documents.png",
+    category: "Full Stack",
+    technologies: ["Flask", "Python", "Vue 3", "Tailwind CSS", "MySQL"],
+    metrics: "Créez, prévisualisez, exportez et imprimez vos documents",
+    demoUrl: "https://alex-dev.alwaysdata.net/documents",
+    note: "La démo en ligne utilise des données fictives réinitialisées toutes les heures.",
+    gallery: [
+      "/images/projects/DocEdit/01-documents.png",
+      "/images/projects/DocEdit/03-editor-invoice.png",
+      "/images/projects/DocEdit/04-customers.png"
+    ],
+    readme: [
+      {
+        "title": "À propos",
+        "text": "Une application full-stack de gestion de documents pour créer et organiser des documents commerciaux, avec un éditeur et un aperçu A4 imprimable."
+      },
+      {
+        "title": "Fonctionnalités clés",
+        "items": [
+          "Créer des factures, devis, proformas, avoirs et bons de livraison",
+          "Gérer les catalogues de clients et d'articles",
+          "Prévisualiser les documents en direct, les imprimer ou les exporter en PDF",
+          "Importer et exporter les données au format JSON"
+        ]
+      },
+      {
+        "title": "Démo",
+        "text": "La démo publique est accessible sans connexion et utilise des données fictives réinitialisées toutes les heures."
+      }
+    ],
+    specs: [
+      {
+        "label": "Type",
+        "value": "Application full-stack de gestion de documents"
+      },
+      {
+        "label": "Frontend",
+        "value": "Vue 3, Tailwind CSS"
+      },
+      {
+        "label": "Backend",
+        "value": "Python, Flask"
+      },
+      {
+        "label": "Base de données",
+        "value": "MySQL"
+      }
+    ]
   },
 ];

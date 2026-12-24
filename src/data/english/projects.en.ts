@@ -56,15 +56,68 @@ export const projects: Project[] = [
       }
     ]
   },
-  {
+    {
     id: 2,
+    title: "DocEditor — Document Management App",
+    description: "A full-stack document editor for creating and managing invoices, quotes, proformas, credit notes, and delivery notes. Includes customer and item catalogs, a live A4 preview, and JSON import/export.",
+    image: "/images/projects/DocEdit/01-documents.png",
+    category: "Full Stack",
+    technologies: ["Flask", "Python", "Vue 3", "Tailwind CSS", "MySQL"],
+    metrics: "Create, preview, export, and print business documents",
+    demoUrl: "https://alex-dev.alwaysdata.net/documents",
+    note: "The live demo uses fictional data that resets every hour.",
+    gallery: [
+      "/images/projects/DocEdit/01-documents.png",
+      "/images/projects/DocEdit/03-editor-invoice.png",
+      "/images/projects/DocEdit/04-customers.png"
+    ],
+    readme: [
+      {
+        "title": "About",
+        "text": "A full-stack document management app for creating and organizing business documents, with a live editor and printable A4 preview."
+      },
+      {
+        "title": "Key features",
+        "items": [
+          "Create invoices, quotes, proformas, credit notes, and delivery notes",
+          "Manage customer and item catalogs",
+          "Preview documents live and print or export them as PDF",
+          "Import and export data as JSON"
+        ]
+      },
+      {
+        "title": "Demo",
+        "text": "The public demo runs without login and uses fictional data that resets every hour."
+      }
+    ],
+    specs: [
+      {
+        "label": "Type",
+        "value": "Full-stack document management application"
+      },
+      {
+        "label": "Frontend",
+        "value": "Vue 3, Tailwind CSS"
+      },
+      {
+        "label": "Backend",
+        "value": "Python, Flask"
+      },
+      {
+        "label": "Database",
+        "value": "MySQL"
+      }
+    ]
+  },
+  {
+    id: 4,
     title: "Notes Web App",
     description: "A notes web application built with React, Vite, Material-UI, and Flask. Organize your notes with custom categories and colors in a clean, intuitive interface.",
     image: "/images/projects/notes-app.webp",
     category: "Web Apps",
     technologies: ["Python", "Flask", "React", "Material-UI"],
     metrics: "A simple app using Material-UI",
-    demoUrl: "https://notes-app.alwaysdata.net/",
+    demoUrl: "https://alex.alwaysdata.net/notes-app",
     githubUrl: "https://github.com/alexbalak21/Notes-App",
     gallery: ["/images/projects/notes-app.webp"], // add up to 3 screenshots here
     readme: [
@@ -102,7 +155,7 @@ export const projects: Project[] = [
     ]
   },
    {
-    id: 3,
+    id: 5,
     title: "E-Commerce Platform",
     description: "A modern e-commerce website built with HTML, CSS, and JavaScript.",
     image: "/images/projects/shop.webp",
@@ -146,7 +199,7 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: 5,
+    id: 6,
     title: "To-Do List App",
     description: "A simple, clean, and efficient ToDo List application built with vanilla JavaScript.",
     image: "/images/projects/todo.webp",
@@ -190,7 +243,7 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: 6,
+    id: 7,
     title: "Novocib Company Website",
     description: "A modern, responsive website for Novocib, a company providing innovative solutions.",
     image: "/images/projects/novocib.webp",
@@ -232,7 +285,7 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: 7,
+    id: 8,
     title: "Password Generator",
     description: "A simple password generator built with vanilla JavaScript, Bootstrap and HTML.",
     image: "/images/projects/password-generator.webp",
@@ -276,7 +329,7 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: 8,
+    id: 9,
     title: "Tailwind CSS Component Library",
     description: "A modern React application built with Tailwind CSS v4, featuring a dynamic theme system with 22 color options and dark/light mode support, plus a complete UI component library.",
     image: "/images/projects/tailwind-components.webp",
