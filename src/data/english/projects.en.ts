@@ -110,7 +110,7 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: 4,
+    id: 3,
     title: "Notes Web App",
     description: "A notes web application built with React, Vite, Material-UI, and Flask. Organize your notes with custom categories and colors in a clean, intuitive interface.",
     image: "/images/projects/notes-app.webp",
@@ -155,7 +155,7 @@ export const projects: Project[] = [
     ]
   },
    {
-    id: 5,
+    id: 4,
     title: "E-Commerce Platform",
     description: "A modern e-commerce website built with HTML, CSS, and JavaScript.",
     image: "/images/projects/shop.webp",
@@ -199,7 +199,7 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: 6,
+    id: 5,
     title: "To-Do List App",
     description: "A simple, clean, and efficient ToDo List application built with vanilla JavaScript.",
     image: "/images/projects/todo.webp",
@@ -243,7 +243,7 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: 7,
+    id: 6,
     title: "Novocib Company Website",
     description: "A modern, responsive website for Novocib, a company providing innovative solutions.",
     image: "/images/projects/novocib.webp",
@@ -285,7 +285,7 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: 8,
+    id: 7,
     title: "Password Generator",
     description: "A simple password generator built with vanilla JavaScript, Bootstrap and HTML.",
     image: "/images/projects/password-generator.webp",
@@ -329,7 +329,7 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: 9,
+    id: 8,
     title: "Tailwind CSS Component Library",
     description: "A modern React application built with Tailwind CSS v4, featuring a dynamic theme system with 22 color options and dark/light mode support, plus a complete UI component library.",
     image: "/images/projects/tailwind-components.webp",
