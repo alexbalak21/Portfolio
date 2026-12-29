@@ -6,6 +6,72 @@ export const description = "Explore a selection of my most impactful projects, s
 
 
 export const projects: Project[] = [
+  {
+    id: 10,
+    title: "Orbit — Team & Project Management",
+    description: "A full-stack team and project management app. Teams organise projects, move tasks across a board, claim work from a shared pool and follow deadlines on a calendar, with role-based access for admins, managers and members.",
+    image: "/images/projects/Orbit/Dashboard.jpg",
+    category: "Full Stack",
+    technologies: [
+      "Flask",
+      "PostgreSQL",
+      "Vue 3",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    metrics: "Plan, assign and track your team's work",
+    demoUrl: "https://alex-dev.alwaysdata.net/orbit/",
+    githubUrl: "https://github.com/alexbalak21/Orbit-Workspace",
+    note: "The demo data is shared between visitors and may be reset at any time.",
+    gallery: [
+      "/images/projects/Orbit/Dashboard.jpg",
+      "/images/projects/Orbit/Projects.jpg",
+      "/images/projects/Orbit/Calendar.jpg"
+    ],
+    readme: [
+      {
+        "title": "About",
+        "text": "A workspace app where teams manage projects and tasks, built as a Flask API with a layered architecture and a Vue 3 front end, served as a single application."
+      },
+      {
+        "title": "Key features",
+        "items": [
+          "Admin, Manager and Member roles with per-project access",
+          "Task board and list views, priorities, due dates and comments",
+          "Shared task pool where members claim work",
+          "Calendar, activity feed and in-app notifications",
+          "Dark mode and one-click demo sign-in"
+        ]
+      },
+      {
+        "title": "Demo",
+        "text": "No account needed: pick a demo user to explore the app as an admin, manager or member."
+      }
+    ],
+    specs: [
+      {
+        "label": "Type",
+        "value": "Full-stack team management application"
+      },
+      {
+        "label": "Frontend",
+        "value": "Vue 3, TypeScript, Pinia, Tailwind CSS"
+      },
+      {
+        "label": "Backend",
+        "value": "Python, Flask, SQLAlchemy"
+      },
+      {
+        "label": "Database",
+        "value": "PostgreSQL"
+      },
+      {
+        "label": "Hosting",
+        "value": "alwaysdata"
+      }
+    ]
+  },
+
    {
     id: 1,
     title: "Issue Tracker / Support Portal App",

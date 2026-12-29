@@ -7,6 +7,72 @@ export const categories: string[] = ['All', 'Web Apps', 'UI Components', 'Full S
 
 export const projects: Project[] = [
   {
+    id: 10,
+    title: "Orbit — Gestion d'équipes et de projets",
+    description: "Une application full-stack de gestion d'équipes et de projets. Les équipes organisent leurs projets, déplacent les tâches sur un tableau, prennent du travail dans une réserve commune et suivent les échéances dans un calendrier, avec des accès selon le rôle : administrateur, manager ou membre.",
+    image: "/images/projects/Orbit/Dashboard.jpg",
+    category: "Full Stack",
+    technologies: [
+      "Flask",
+      "PostgreSQL",
+      "Vue 3",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    metrics: "Planifiez, attribuez et suivez le travail de votre équipe",
+    demoUrl: "https://alex-dev.alwaysdata.net/orbit/",
+    githubUrl: "https://github.com/alexbalak21/Orbit-Workspace",
+    note: "Les données de démonstration sont partagées entre les visiteurs et peuvent être réinitialisées à tout moment.",
+    gallery: [
+      "/images/projects/Orbit/Dashboard.jpg",
+      "/images/projects/Orbit/Projects.jpg",
+      "/images/projects/Orbit/Calendar.jpg"
+    ],
+    readme: [
+      {
+        "title": "À propos",
+        "text": "Un espace de travail pour gérer projets et tâches en équipe, composé d'une API Flask à l'architecture en couches et d'un front Vue 3, servis comme une seule application."
+      },
+      {
+        "title": "Fonctionnalités clés",
+        "items": [
+          "Rôles administrateur, manager et membre, avec accès par projet",
+          "Vues tableau et liste, priorités, échéances et commentaires",
+          "Réserve de tâches où les membres choisissent leur travail",
+          "Calendrier, fil d'activité et notifications dans l'application",
+          "Mode sombre et connexion démo en un clic"
+        ]
+      },
+      {
+        "title": "Démo",
+        "text": "Aucun compte nécessaire : choisissez un utilisateur de démonstration pour explorer l'application en tant qu'administrateur, manager ou membre."
+      }
+    ],
+    specs: [
+      {
+        "label": "Type",
+        "value": "Application full-stack de gestion d'équipe"
+      },
+      {
+        "label": "Frontend",
+        "value": "Vue 3, TypeScript, Pinia, Tailwind CSS"
+      },
+      {
+        "label": "Backend",
+        "value": "Python, Flask, SQLAlchemy"
+      },
+      {
+        "label": "Base de données",
+        "value": "PostgreSQL"
+      },
+      {
+        "label": "Hébergement",
+        "value": "alwaysdata"
+      }
+    ]
+  },
+
+  {
     id: 1,
     title: "Portail de Support / Gestionnaire de Tickets",
     description: "Un portail de support full-stack moderne. Les utilisateurs soumettent des tickets via une interface claire et intuitive, les agents répondent via un système de conversation intégré, et les managers disposent de tableaux de bord complets avec statistiques.",
