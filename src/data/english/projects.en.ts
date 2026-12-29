@@ -64,7 +64,8 @@ export const projects: Project[] = [
     category: "Full Stack",
     technologies: ["Flask", "Python", "Vue 3", "Tailwind CSS", "MySQL"],
     metrics: "Create, preview, export, and print business documents",
-    demoUrl: "https://alex-dev.alwaysdata.net/documents",
+    demoUrl: "https://alex-dev.alwaysdata.net/doc-editor",
+    githubUrl : "https://github.com/alexbalak21/DocEditor",
     note: "The live demo uses fictional data that resets every hour.",
     gallery: [
       "/images/projects/DocEdit/01-documents.png",
