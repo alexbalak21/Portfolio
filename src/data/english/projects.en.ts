@@ -60,7 +60,7 @@ export const projects: Project[] = [
     id: 2,
     title: "DocEditor — Document Management App",
     description: "A full-stack document editor for creating and managing invoices, quotes, proformas, credit notes, and delivery notes. Includes customer and item catalogs, a live A4 preview, and JSON import/export.",
-    image: "/images/projects/DocEdit/01-documents.png",
+    image: "/images/projects/DocEdit/03-editor-invoice.png",
     category: "Full Stack",
     technologies: ["Flask", "Python", "Vue 3", "Tailwind CSS", "MySQL"],
     metrics: "Create, preview, export, and print business documents",

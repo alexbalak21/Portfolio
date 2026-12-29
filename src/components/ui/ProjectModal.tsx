@@ -149,6 +149,33 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
           </div>
 
+          {(demoUrl || githubUrl) && (
+            <div className="my-6 flex flex-wrap justify-center gap-4">
+              {demoUrl && (
+                <a
+                  href={demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-black font-medium hover:brightness-110 transition-all duration-300"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  {t.demo}
+                </a>
+              )}
+              {githubUrl && (
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/20 text-white hover:border-primary/50 hover:bg-primary/10 transition-all duration-300"
+                >
+                  <Github className="w-4 h-4" />
+                  {t.code}
+                </a>
+              )}
+            </div>
+          )}
+
           {note && (
             <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm text-white/80">
               <Info className="w-4 h-4 mt-0.5 text-primary shrink-0" />
@@ -231,33 +258,6 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </aside>
           </div>
 
-          {/* Actions */}
-          {(demoUrl || githubUrl) && (
-            <div className="flex flex-wrap justify-center gap-4 pt-2 border-t border-white/10">
-              {demoUrl && (
-                <a
-                  href={demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-black font-medium hover:brightness-110 transition-all duration-300"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  {t.demo}
-                </a>
-              )}
-              {githubUrl && (
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 border border-white/20 text-white hover:border-primary/50 hover:bg-primary/10 transition-all duration-300"
-                >
-                  <Github className="w-4 h-4" />
-                  {t.code}
-                </a>
-              )}
-            </div>
-          )}
         </div>
       </div>
 
